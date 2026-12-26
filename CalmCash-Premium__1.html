@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CalmCash">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c3aed'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+<title>CalmCash · ADHD-Friendly Budget Planner</title>
+<style>
+:root{--bg:#070812;--bg2:#0b0b1d;--surface:#121226;--surface2:#181832;--text:#f4f2ff;--muted:#a7a3c7;--border:#26264a;--accent:#8b5cf6;--accent2:#a855f7;--accent-dark:#c4b5fd;--soft:#241b45;--input:#0d0d20;--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--blue:#60a5fa;--lime:#c8f542;--lime2:#9be815;--hero:linear-gradient(135deg,#1b1145,#3b1470 55%,#6d28d9)}
+body[data-theme="light"]{--bg:#f4f6fa;--bg2:#eef1f8;--surface:#fff;--surface2:#f7f8fc;--text:#172033;--muted:#5f6b80;--border:#e3e7f0;--accent:#127a63;--accent2:#35c39f;--accent-dark:#0c5e4c;--soft:#e4f4ef;--input:#fbfcfe;--hero:linear-gradient(135deg,#131a2b,#1f3350)}
+body[data-theme="dark"]{--bg:#0f131b;--bg2:#121926;--surface:#1a202c;--surface2:#202839;--text:#eef2f8;--muted:#a5b0c2;--border:#2c3546;--accent:#6d5ce0;--accent2:#8b7cf0;--accent-dark:#bdb4ff;--soft:#272d48;--input:#141a25;--hero:linear-gradient(135deg,#232a40,#3b2a63)}
+body[data-theme="pink"]{--bg:#fdf3f6;--bg2:#fde8f0;--surface:#fff;--surface2:#fff7fa;--text:#402631;--muted:#86606e;--border:#f3dbe3;--accent:#c73d71;--accent2:#e86a9c;--accent-dark:#a82d5c;--soft:#fde8f0;--input:#fffafd;--hero:linear-gradient(135deg,#7a1f45,#c73d71)}
+body[data-theme="sage"]{--bg:#f2f5ee;--bg2:#e8f0e0;--surface:#fff;--surface2:#f8faf4;--text:#263326;--muted:#5f6f5c;--border:#dde6d5;--accent:#55704a;--accent2:#7a9a6a;--accent-dark:#43593a;--soft:#e8f0e0;--input:#fcfef9;--hero:linear-gradient(135deg,#263326,#55704a)}
+body[data-theme="lavender"]{--bg:#f5f2fb;--bg2:#eee7fb;--surface:#fff;--surface2:#faf8ff;--text:#2f2945;--muted:#6c628a;--border:#e2dbf2;--accent:#7354c6;--accent2:#9a7fe0;--accent-dark:#5a3eab;--soft:#eee7fb;--input:#fdfcff;--hero:linear-gradient(135deg,#2f2945,#7354c6)}
+body[data-theme="blue"]{--bg:#f0f5fb;--bg2:#e3eefb;--surface:#fff;--surface2:#f7fbff;--text:#1d2b3d;--muted:#566a82;--border:#d9e5f2;--accent:#2f6cc4;--accent2:#5b93dd;--accent-dark:#24549a;--soft:#e3eefb;--input:#fbfdff;--hero:linear-gradient(135deg,#13263f,#2f6cc4)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.layout{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:26px 20px;border-right:1px solid var(--border);background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:8px;overflow:auto}
+.logo{font-size:28px;font-weight:900;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-style:normal;box-shadow:0 10px 24px rgba(124,58,237,.45)}.logo span{color:var(--accent2)}
+.tag{color:var(--muted);font-size:13px;line-height:1.5;margin:2px 0 18px}
+.navlabel{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:800;margin:14px 6px 4px}
+nav{display:grid;gap:4px}nav a{padding:11px 13px;border-radius:12px;color:var(--muted);font-weight:700;font-size:14px}nav a:hover,nav a.active{background:var(--soft);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+.sidefoot{margin-top:auto;background:var(--hero);color:#fff;border-radius:18px;padding:18px}.sidefoot b{display:block;margin-bottom:6px}.sidefoot p{margin:0 0 12px;color:#ddd6fe;font-size:13px;line-height:1.5}
+main{min-width:0;padding:26px 30px 70px;max-width:1320px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h1{margin:0;font-size:30px;letter-spacing:-.6px}.topbar p{margin:4px 0 0;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:12px;padding:10px 15px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.28);transition:transform .15s,opacity .15s}
+button:hover{opacity:.93;transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.ghost{background:var(--soft);color:var(--accent-dark);box-shadow:none}button.x{background:transparent;color:var(--muted);padding:6px 8px;box-shadow:none}
+select,input{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);font:inherit;font-size:15px;min-width:0}
+.banner{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-radius:16px;padding:13px 17px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.banner button{background:#fff;color:#5b21b6;box-shadow:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:18px}
+.herocard{background:var(--hero);color:#fff;border:1px solid var(--border);border-radius:24px;padding:28px;position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.herocard:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
+.greet{color:#ddd6fe;font-weight:900;font-size:18px;margin:0}.herocard h2{margin:8px 0;font-size:34px;letter-spacing:-.6px;max-width:520px}.herocard p{color:#e9e4ff;line-height:1.55;max-width:560px}
+.big{position:relative;z-index:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:20px;margin-top:20px;max-width:460px;backdrop-filter:blur(8px)}
+.big small{color:#ddd6fe;font-weight:800;letter-spacing:.13em}.big .amt{font-size:52px;font-weight:900;margin:6px 0;overflow-wrap:anywhere}.big .amt.over{color:#fcd34d}.big p{margin:0;font-size:14px}
+.donutcard,.card,.stat{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.donutcard h3,.card h2{margin:0 0 6px;font-size:20px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+.donut{width:176px;height:176px;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:conic-gradient(var(--accent2) calc(var(--p,0)*1%),var(--soft) 0);position:relative}
+.donut:before{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--surface)}
+.donut b{position:relative;font-size:34px}.donut span{position:relative;display:block;text-align:center;color:var(--muted);font-size:12px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.stat small{color:var(--muted);font-weight:800}.stat div{font-size:26px;font-weight:900;margin-top:6px;overflow-wrap:anywhere}.stat{border-top:4px solid var(--accent)}.stat:nth-child(1){border-top-color:var(--green)}.stat:nth-child(2){border-top-color:var(--amber)}.stat:nth-child(3){border-top-color:var(--accent2)}.stat:nth-child(4){border-top-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}form input{flex:1;min-width:100px}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}form .chk input{flex:none;min-width:0;width:17px;height:17px;padding:0;accent-color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters input{flex:1}.filters select{flex:0 1 150px}
+ul{list-style:none;padding:0;margin:0}li{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--border)}li .info{flex:1;min-width:0;overflow-wrap:anywhere}
+li small{display:block;color:var(--muted);margin-top:2px;font-size:13px}.pill{background:var(--soft);color:var(--accent-dark);border-radius:99px;padding:5px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+li button{padding:6px 10px;font-size:13px}
+.bar{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.mini{display:flex;gap:6px;margin:8px 0 0}.mini input{flex:none;width:96px;min-width:0;padding:5px 9px;font-size:13px}
+#jars li,#debts li{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid var(--border)}td:last-child{text-align:right;font-weight:800}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{border:2px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;gap:8px;box-shadow:none}.swatch i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.swatch.active{border-color:var(--accent)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;margin:16px 0 28px}
+.chart div{flex:1;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:9px 9px 3px 3px;min-height:4px;position:relative;box-shadow:0 8px 18px rgba(124,58,237,.35)}
+.chart span{position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;font-size:11px;color:var(--muted)}
+.calhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.calhead b{font-size:17px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.cal .dow{text-align:center;color:var(--muted);font-size:11px;font-weight:900;padding:4px 0}
+.cal button.day{background:var(--input);color:var(--text);border:1px solid var(--border);box-shadow:none;border-radius:12px;padding:8px 4px;min-height:54px;font-size:13px}
+.cal button.day.today{border-color:var(--accent2);background:var(--soft)}.cal button.day.sel{outline:2px solid var(--accent2)}
+.cal .dots{display:flex;justify-content:center;gap:3px;margin-top:5px}.cal .dots i{width:7px;height:7px;border-radius:50%}
+.note{color:var(--muted);font-size:13px;line-height:1.6;margin-top:20px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17142e;color:#fff;padding:12px 16px;border-radius:14px;display:none;gap:14px;align-items:center;font-size:14px;z-index:30;max-width:92vw}
+#lock{position:fixed;inset:0;background:rgba(5,5,16,.94);z-index:50;display:grid;place-items:center;padding:20px}
+#lock .box{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:30px;max-width:380px;width:100%;text-align:center}
+#lock input{width:100%;text-align:center;font-size:22px;letter-spacing:.3em;margin:14px 0}
+[hidden]{display:none!important}
+.funbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}.plant{display:flex;gap:14px;align-items:center}.bigemoji{font-size:54px;animation:sway 3s ease-in-out infinite}@keyframes sway{50%{transform:rotate(7deg) scale(1.07)}}
+.ask{display:flex;gap:8px;margin:10px 0}.ask input{flex:1}
+.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}.envs button{background:var(--soft);color:var(--text);box-shadow:none;padding:10px 0}.envs button.done{background:var(--lime);color:#1a2b00}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.badge{border:1px solid var(--border);border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;font-weight:800}.badge span{display:block;font-size:32px}.badge.off{opacity:.4;filter:grayscale(1)}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:20px;width:min(340px,92vw)}dialog::backdrop{background:rgba(0,0,0,.6)}dialog form{display:grid;margin:0}
+#focus{position:fixed;inset:0;z-index:45;background:var(--hero);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}#focus small{letter-spacing:.2em;font-weight:800}#focus b{font-size:clamp(56px,14vw,150px);overflow-wrap:anywhere}
+#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+body[data-theme="light"],body[data-theme="pink"],body[data-theme="sage"],body[data-theme="lavender"],body[data-theme="blue"]{--lime2:#3f7a0a}
+body:not([data-theme="midnight"]):not([data-theme="dark"]) .txamt.out{color:#c0264a}
+@media(prefers-reduced-motion:reduce){.bigemoji{animation:none}}
+
+.profilechip{display:flex;align-items:center;gap:11px;background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:11px 12px;margin:4px 0 8px;min-width:0}
+.avatar{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:900;font-size:19px;overflow:hidden;border:2px solid var(--lime)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.sm{width:38px;height:38px;font-size:16px}.avatar.lg{width:84px;height:84px;font-size:34px}
+.profilechip .idbadge{display:none}.profilechip b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.profilechip small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idbadge{margin-left:auto;background:var(--lime);color:#1a2b00;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.topprofile{display:flex;align-items:center;gap:9px;background:var(--soft);border:1px solid var(--border);border-radius:99px;padding:5px 13px 5px 5px;font-weight:800;font-size:14px}
+.hero{grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr) minmax(250px,.8fr)}
+.budgetcard{background:linear-gradient(150deg,#5b21b6,#7c3aed 55%,#9333ea);color:#fff;border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.budgetcard h3{margin:0 0 4px;font-size:15px;letter-spacing:.1em}.budgetcard .pct{font-size:64px;font-weight:900;line-height:1;margin:14px 0 4px}.budgetcard .pct span{font-size:30px;color:var(--lime)}
+.budgetcard .track{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:16px 0 12px}.budgetcard .track i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.budgetrow{display:flex;justify-content:space-between;gap:8px;text-align:center}.budgetrow small{display:block;color:#ddd6fe;font-weight:800;font-size:11px;letter-spacing:.08em}.budgetrow b{font-size:16px}.budgetrow .lime{color:var(--lime)}
+.graph{width:100%;height:auto;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:700;margin-top:8px}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.weekbars{display:flex;align-items:flex-end;gap:9px;height:150px;margin:16px 0 26px}.weekbars div{flex:1;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:9px 9px 3px 3px;min-height:4px;position:relative}.weekbars div.hot{background:linear-gradient(180deg,var(--lime),var(--lime2))}.weekbars span{position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;font-size:11px;color:var(--muted);font-weight:800}
+.rings{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.ring{text-align:center;width:84px}.ring .rc{width:76px;height:76px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;position:relative}.ring .rc:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}.ring .rc b{position:relative;font-size:14px}.ring small{color:var(--muted);font-weight:700}
+.catdonut{width:176px;height:176px;border-radius:50%;margin:16px auto;display:grid;place-items:center;position:relative}.catdonut:before{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--surface)}.catdonut div{position:relative;text-align:center}.catdonut b{font-size:24px}.catdonut span{display:block;color:var(--muted);font-size:11px;font-weight:800}
+.txchips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.txchips button{background:var(--soft);color:var(--muted);box-shadow:none;padding:8px 15px;border-radius:99px}.txchips button.active{background:var(--lime);color:#1a2b00}
+.txgroup{color:var(--muted);font-size:12px;font-weight:900;letter-spacing:.1em;margin:16px 0 2px;text-transform:uppercase}
+.txamt{font-weight:900;white-space:nowrap}.txamt.in{color:var(--lime2)}.txamt.out{color:#fb7185}
+.txicon{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px;flex:none}
+.profileform{display:grid;gap:10px}.profileform input{width:100%}.profilehead{display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.bottomnav{display:none}
+@media(max-width:1150px){.hero{grid-template-columns:1fr 1fr}.herocard{grid-column:1/-1}}
+@media(max-width:900px){
+ aside nav{display:none}.bottomnav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:rgba(14,12,34,.94);border:1px solid var(--border);border-radius:24px;padding:9px 8px;justify-content:space-around;align-items:center;backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+ .bottomnav a{color:var(--muted);font-size:11px;font-weight:900;text-align:center;padding:5px 8px;border-radius:14px}.bottomnav a span{display:block;font-size:19px;margin-bottom:2px}.bottomnav a.active{color:var(--lime)}
+ .bottomnav a.fab{background:var(--lime);color:#1a2b00;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;margin-top:-26px;box-shadow:0 12px 26px rgba(200,245,66,.35);padding:0}
+ .bottomnav{overflow:visible;padding-bottom:9px}main{padding-bottom:110px}.hero{grid-template-columns:1fr}.budgetcard .pct{font-size:56px}
+}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;padding:18px;border-right:0;border-bottom:1px solid var(--border)}nav{display:flex;overflow-x:auto;padding-bottom:4px}nav a{white-space:nowrap}.sidefoot{display:none}main{padding:20px 16px 60px}.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.herocard h2{font-size:28px}.big .amt{font-size:42px}.topbar h1{font-size:25px}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr;gap:10px}.stat div{font-size:21px}.card,.donutcard{padding:18px}.cal button.day{min-height:46px;padding:6px 2px}}
+.mobiletools,.mbrand{display:none}
+@media(max-width:900px){aside{display:none}.layout{display:block}.tools #exportBtn,.tools #importBtn,.tools #clearBtn{display:none}.mobiletools{display:flex;gap:8px;flex-wrap:wrap}.mbrand{display:block;font-weight:900;font-size:22px;width:100%}.mbrand span{color:var(--accent2)}
+main{padding:calc(16px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}.topbar{margin-bottom:14px}.topbar p{display:none}.bottomnav{bottom:calc(10px + env(safe-area-inset-bottom))}section,.herocard{scroll-margin-top:12px}}
+</style></head>
+<body data-theme="midnight">
+<div id="lock" hidden><div class="box"><div class="logo" style="justify-content:center"><i>C</i>Calm<span>Cash</span></div><p class="sub">Enter your PIN to unlock.</p><input id="pinInput" type="password" inputmode="numeric" maxlength="8" aria-label="PIN"><button id="unlockBtn" style="width:100%">Unlock</button><p class="sub" id="pinMsg"></p></div></div>
+<div class="layout">
+<aside>
+<div class="logo"><i>C</i>Calm<span>Cash</span></div><p class="tag">ADHD-friendly budget planner · calm money, one clear number</p>
+<a class="profilechip" href="#profile"><span class="avatar" data-avatar>?</span><span style="min-width:0"><b data-pname>Create your ID</b><small data-puser>@username · tap to set up</small></span><span class="idbadge" data-pid>NEW</span></a>
+<div class="navlabel">MENU</div>
+<nav>
+<a class="active" href="#dashboard">▦ Dashboard</a><a href="#quick">⚡ Quick log</a><a href="#paycheck">💸 Paycheck</a><a href="#billsCard">🧾 Bills</a><a href="#goals">🎯 Budget &amp; Goals</a><a href="#calendarCard">📅 Calendar</a><a href="#play">🎮 Challenges</a><a href="#analytics">📊 Analytics</a><a href="#transactions">⇄ Transactions</a><a href="#profile">👤 My profile ID</a><a href="#settings">⚙ Settings</a>
+</nav>
+<div class="sidefoot"><b>Private by design</b><p>Your numbers stay in this browser. Export a backup now and then.</p></div>
+</aside>
+<main id="dashboard">
+<div class="topbar"><div class="mbrand">Calm<span>Cash</span></div><div><h1>Budget Overview</h1><p>Your calm money summary and activity</p></div>
+<div class="tools"><a class="topprofile" href="#profile"><span class="avatar sm" data-avatar>?</span><span data-pname>Profile</span></a><select id="currency" aria-label="Currency"></select><button class="ghost" id="exportBtn">Export backup</button><button class="ghost" id="importBtn">Import backup</button><input type="file" id="importFile" accept=".json,application/json" hidden><button id="focusBtn">🎯 Focus mode</button><button class="ghost" id="clearBtn">Start fresh</button></div></div>
+<div class="banner" id="sampleBanner"><span>👋 You're looking at <b>example numbers</b>. Ready to add your own?</span><button id="sampleBtn">Start with my own data</button></div>
+<div class="banner" id="storageBanner" hidden>This browser is not saving data. Open the file in Chrome or Edge (not in private mode).</div>
+<section class="hero">
+<div class="herocard"><p class="greet" id="greeting">Hello! 👋</p><h2>Know what is safe to spend today.</h2><p>No spreadsheets, no bank login, no guilt. Add your pay, bills and savings once, and see one simple daily number.</p>
+<div class="big"><small>SAFE TO SPEND TODAY</small><div class="amt" id="safe"></div><p id="safeNote"></p></div></div>
+<div class="budgetcard"><h3>YOUR BUDGET</h3><p style="margin:0;color:#ddd6fe;font-size:13px">Used this month</p><div class="pct"><b id="budgetPct">0</b><span>%</span></div><div class="track"><i id="budgetBar" style="width:0%"></i></div><div class="budgetrow"><div><small>USED</small><b id="budgetSpent"></b></div><div><small>BUDGET</small><b id="budgetTotal"></b></div><div><small>LEFT</small><b class="lime" id="budgetLeft"></b></div></div></div>
+<div class="donutcard"><h3>Bills Paid</h3><p class="sub">How much of this month's bills is already handled.</p><div class="donut" id="donut"><div><b id="donutPct">0%</b><span>PAID</span></div></div><p class="sub" id="donutNote" style="text-align:center"></p></div>
+</section>
+<section class="funbar">
+<div class="card plant"><div class="bigemoji" id="plant">🌱</div><div><b id="plantName"></b><p class="sub" id="plantNext" style="margin:2px 0 0"></p></div></div>
+<div class="card"><b id="streak"></b><p class="sub" id="skipped" style="margin:4px 0 10px"></p><button id="noSpendBtn"></button></div>
+<div class="card"><b>🤔 Can I buy it?</b><div class="ask"><input id="askAmt" type="number" min="0.01" step="0.01" placeholder="Price" aria-label="Price to check"></div><p class="sub" id="askOut" style="margin:0" aria-live="polite">Type a price before you buy.</p></div>
+</section>
+<section class="stats">
+<div class="stat"><small>Income this month</small><div id="sIncome"></div></div>
+<div class="stat"><small>Bills still to pay</small><div id="sBills"></div></div>
+<div class="stat"><small>Saved in goals</small><div id="sSaved"></div></div>
+<div class="stat"><small>Spent this month</small><div id="sSpent"></div></div></section>
+<div class="grid">
+<section class="card" id="quick"><h2>⚡ Quick expense log</h2><p class="sub">Five seconds, then back to your day. Press N to jump here. Search, filter, edit or delete any expense.</p>
+<form data-add="expenses"><input name="name" placeholder="Coffee, groceries…" required maxlength="60"><input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required><select name="cat" aria-label="Category"><option>Food</option><option>Home</option><option>Fun</option><option>Transport</option><option>Shopping</option><option>Other</option></select><button>Log</button></form>
+<div class="filters"><input id="expSearch" type="search" placeholder="Search expenses…" aria-label="Search expenses"><select id="expFilter" aria-label="Filter by category"><option value="">All categories</option><option>Food</option><option>Home</option><option>Fun</option><option>Transport</option><option>Shopping</option><option>Other</option></select></div>
+<ul id="expenses"></ul></section>
+<section class="card" id="paycheck"><h2>💸 Paycheck planning</h2><p class="sub">Give every paycheck a job before it disappears.</p>
+<form data-add="income"><input name="name" placeholder="Paycheck / income" required maxlength="60"><input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required><input name="date" type="date" aria-label="Pay date"><label class="chk"><input type="checkbox" name="repeat" checked>Every month</label><button>Add</button></form><ul id="income"></ul></section>
+<section class="card" id="billsCard"><h2>🧾 Bills &amp; due dates</h2><p class="sub">Tap "Paid" when it's done. Monthly bills reset by themselves.</p>
+<form data-add="bills"><input name="name" placeholder="Rent, phone…" required maxlength="60"><input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required><input name="date" type="date" aria-label="Due date"><label class="chk"><input type="checkbox" name="repeat" checked>Every month</label><button>Add</button></form><ul id="bills"></ul></section>
+<section class="card" id="calendarCard"><div class="calhead"><button class="ghost" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button class="ghost" id="calNext" aria-label="Next month">›</button></div>
+<p class="sub" style="margin-top:8px"><span style="color:var(--green)">●</span> income &nbsp;<span style="color:var(--amber)">●</span> bills &nbsp;<span style="color:var(--pink)">●</span> spending. Tap a day.</p>
+<div class="cal" id="cal"></div><ul id="calDay"></ul></section>
+</div>
+<div class="grid" id="goals">
+<section class="card"><h2>🎯 Savings goals</h2><p class="sub">Money you add here comes out of "safe to spend".</p>
+<form data-add="jars"><input name="name" placeholder="Emergency fund" required maxlength="60"><input name="done" type="number" min="0" step="0.01" placeholder="Already saved"><input name="goal" type="number" min="0.01" step="0.01" placeholder="Goal" required><button>Add</button></form><ul id="jars"></ul></section>
+<section class="card"><h2>💳 Debt payoff</h2><p class="sub">Small wins, calm progress. Smallest balance shows first.</p>
+<form data-add="debts"><input name="name" placeholder="Card / loan" required maxlength="60"><input name="done" type="number" min="0" step="0.01" placeholder="Already paid"><input name="goal" type="number" min="0.01" step="0.01" placeholder="Total" required><button>Add</button></form><ul id="debts"></ul></section>
+<section class="card"><h2>⏸️ Pause list</h2><p class="sub">Want it? Park it here for a few days. Still want it later? Buy it with confidence.</p>
+<form data-add="pause"><input name="name" placeholder="Impulse buy…" required maxlength="60"><input name="amount" type="number" min="0.01" step="0.01" placeholder="Price" required><button>Pause</button></form><ul id="pause"></ul></section>
+</div>
+<div class="grid" id="play">
+<section class="card"><h2>✉️ 50 envelope challenge</h2><p class="sub">Pick an envelope, save that amount. It comes out of "safe to spend". Tap again to undo.</p>
+<div class="ask"><button type="button" id="envPick">🎲 Pick one for me</button><select id="envMult" aria-label="Envelope size"><option value="1">×1</option><option value="10">×10</option><option value="100">×100</option></select></div><p id="envNote" class="sub" aria-live="polite"></p><div class="envs" id="envs"></div></section>
+<section class="card"><h2>🏆 Badges</h2><p class="sub">Small wins count. Collect all eight.</p><div class="badges" id="badges"></div></section>
+</div>
+<div class="grid" id="analytics">
+<section class="card"><h2>📅 <span id="monthName"></span></h2><p class="sub">Your month at a glance.</p><table id="month"></table></section>
+<section class="card"><h2>📊 Spending by category</h2><p class="sub">This month, biggest first.</p><div id="cats"></div></section>
+<section class="card"><h2>📈 Cash flow · year view</h2><p class="sub">Spending each month this year.</p><div class="chart" id="yearChart"></div><table id="year"></table></section>
+</div>
+
+<div class="grid" id="graphs">
+<section class="card"><h2>📈 Income vs expenses</h2><p class="sub">This year, month by month. Lime is income, purple is spending.</p><div id="lineChart"></div><div class="legend"><span><i style="background:var(--lime)"></i>Income</span><span><i style="background:var(--accent2)"></i>Expenses</span></div></section>
+<section class="card"><h2>🗓️ Spending this week</h2><p class="sub">Your biggest day glows lime.</p><div class="weekbars" id="weekBars"></div></section>
+<section class="card"><h2>🍩 Categories donut</h2><p class="sub">Where this month's spending went.</p><div class="catdonut" id="catDonut"><div><b id="catDonutAmt"></b><span>SPENT</span></div></div><div id="catLegend"></div></section>
+<section class="card"><h2>⭕ Category rings</h2><p class="sub">Each ring is that category's share of spending.</p><div class="rings" id="catRings"></div></section>
+<section class="card"><h2>🌱 Savings growth</h2><p class="sub">Your goals total, growing month by month.</p><div id="savingsChart"></div></section>
+<section class="card" id="transactions"><h2>⇄ Transactions</h2><p class="sub">Money in, spending and paid bills, newest first.</p><div class="txchips"><button type="button" data-txfilter="all" class="active">All</button><button type="button" data-txfilter="in">Income</button><button type="button" data-txfilter="out">Expenses</button></div><div id="txList"></div></section>
+</div>
+<div class="grid" id="settings">
+
+<section class="card" id="profile"><h2>👤 My profile ID</h2><p class="sub">Create your own CalmCash ID on this device. Your photo and ID stay in this browser, and travel with your backup file.</p>
+<div class="profilehead"><span class="avatar lg" data-avatar>?</span><div><b data-pname style="font-size:20px">Create your ID</b><div class="sub" style="margin:2px 0" data-puser>@username</div><span class="idbadge" data-pid>NEW</span></div></div>
+<form class="profileform" id="profileForm">
+<input id="pfName" placeholder="Your name (e.g. Hamza)" maxlength="30">
+<input id="pfUser" placeholder="Username (e.g. hamza432)" maxlength="24" autocapitalize="none">
+<label class="chk">📷 Profile photo <input id="pfPhoto" type="file" accept="image/*"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button>Save my ID</button><button type="button" class="ghost" id="pfRemovePhoto">Remove photo</button></div>
+</form><p class="sub" id="pfMsg"></p></section>
+<section class="card"><h2>🎨 Make it yours</h2><p class="sub">Add your name and pick a theme you love. Midnight purple is the CalmCash look.</p>
+<form id="nameForm"><input id="yourName" placeholder="Your name" maxlength="30"><button>Save name</button></form><div class="swatches" id="swatches"></div></section>
+<section class="card"><h2>🔐 Backup &amp; security</h2><p class="sub">Export a backup file and keep it somewhere safe. Optionally set a PIN: CalmCash will ask for it when opened on this device. If you forget the PIN, clear this site's browser data and import your backup.</p>
+<form id="pinForm"><input id="pinSet" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN (4-8 digits)"><button>Set PIN</button><button type="button" class="ghost" id="pinRemove">Remove PIN</button></form><p class="sub" id="pinState"></p><div class="mobiletools"><button type="button" onclick="document.getElementById('exportBtn').click()">Export backup</button><button type="button" class="ghost" onclick="document.getElementById('importBtn').click()">Import backup</button><button type="button" class="ghost" onclick="document.getElementById('clearBtn').click()">Start fresh</button></div></section>
+<section class="card"><h2>📲 Computer and phone</h2><p class="sub">On a computer, open this in Chrome or Edge and bookmark it. On a phone, open your web link, then choose "Add to Home Screen". Each device keeps its own data: export a backup to move it.</p></section>
+</div>
+<p class="note">Your data stays in this browser on this device. Use the same browser each time and export a backup now and then. CalmCash is a budgeting tool, not financial or medical advice.</p>
+</main></div>
+<nav class="bottomnav"><a class="active" href="#dashboard"><span>⌂</span>Home</a><a href="#transactions"><span>$</span>Activity</a><a class="fab" href="#quick" aria-label="Add expense">+</a><a href="#goals"><span>◎</span>Budget</a><a href="#play"><span>🎮</span>Play</a></nav>
+<dialog id="editDlg"><form id="editForm"><h3>Edit</h3><input id="edName" required maxlength="60" aria-label="Name"><input id="edAmt" type="number" min="0.01" step="0.01" required aria-label="Amount"><input id="edDate" type="date" required aria-label="Date"><select id="edCat" aria-label="Category"><option>Food</option><option>Home</option><option>Fun</option><option>Transport</option><option>Shopping</option><option>Other</option></select><div class="ask"><button>Save</button><button type="button" class="ghost" id="edCancel">Cancel</button></div></form></dialog>
+<div id="focus" hidden><small>SAFE TO SPEND TODAY</small><b id="focusAmt"></b><p>That's all you need to know right now. 💜</p><button id="focusExit">Show everything</button></div>
+<canvas id="confetti"></canvas>
+<div id="toast"><span>Removed.</span><button id="undoBtn">Undo</button></div>
+<script>
+'use strict';
+const KEY='calmcash_v1';
+const THEMES=[['midnight','Midnight Purple','#7c3aed'],['light','Light','#ffffff'],['dark','Night','#3a4152'],['pink','Pink','#f7a8c4'],['sage','Sage','#a9c39a'],['lavender','Lavender','#b9a5e8'],['blue','Blue','#8db8ec']];
+const CUR=['USD','GBP','EUR','CAD','AUD','NZD','INR','PKR','AED','SAR','ZAR','SEK','NOK','DKK','CHF','SGD'];
+const CATS=['Food','Home','Fun','Transport','Shopping','Other'];
+const LISTS=['income','bills','expenses','jars','debts','pause'];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const month=()=>today().slice(0,7);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const num=v=>{const n=Number(v);return Number.isFinite(n)&&n>0?Math.round(n*100)/100:0};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function money(n){const v=Math.round(Number(n||0)*100)/100;return new Intl.NumberFormat('en-US',{style:'currency',currency:S.settings.currency,currencyDisplay:'narrowSymbol',minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}).format(v)}
+const niceDate=d=>d?new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+function blank(){return{sample:false,income:[],bills:[],expenses:[],jars:[],debts:[],pause:[],fun:{noSpend:[],env:{},mult:1,skipped:0},settings:{name:'',username:'',profileId:'',avatar:'',theme:'midnight',currency:'USD',pinHash:''}}}
+function sample(){const d=today(),m=month();const s=blank();s.sample=true;
+s.income=[{id:uid(),name:'Paycheck',amount:2400,date:m+'-01',repeat:true}];
+s.bills=[{id:uid(),name:'Rent',amount:950,date:m+'-01',repeat:true,paid:{[m]:true}},{id:uid(),name:'Electricity',amount:80,date:m+'-28',repeat:true,paid:{}},{id:uid(),name:'Phone',amount:45,date:m+'-28',repeat:true,paid:{}}];
+s.expenses=[{id:uid(),name:'Groceries',amount:164,date:d,cat:'Food'},{id:uid(),name:'Coffee',amount:6.5,date:d,cat:'Food'}];
+s.jars=[{id:uid(),name:'Emergency fund',done:240,goal:1000,log:{[m]:100}},{id:uid(),name:'Summer trip',done:450,goal:900,log:{}}];
+s.debts=[{id:uid(),name:'Credit card',done:600,goal:1200,log:{[m]:120}}];
+s.pause=[{id:uid(),name:'New headphones',amount:89,date:d}];return s}
+function clean(raw){if(!raw||typeof raw!=='object'||!LISTS.every(k=>Array.isArray(raw[k])))throw new Error('bad file');
+const s=blank();s.sample=!!raw.sample;const st=raw.settings||{};
+s.settings.name=String(st.name||'').slice(0,30);s.settings.username=String(st.username||'').replace(/[^a-zA-Z0-9_.-]/g,'').slice(0,24);if(/^CC-[A-Z0-9]{6}$/.test(st.profileId||''))s.settings.profileId=st.profileId;if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/]+=*$/.test(st.avatar||'')&&st.avatar.length<400000)s.settings.avatar=st.avatar;if(THEMES.some(t=>t[0]===st.theme))s.settings.theme=st.theme;if(CUR.includes(st.currency))s.settings.currency=st.currency;
+if(/^[a-f0-9]{64}$/.test(st.pinHash||''))s.settings.pinHash=st.pinHash;
+const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
+const obj=(o,f)=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>/^\d{4}-\d{2}$/.test(k)).map(([k,v])=>[k,f(v)]));
+for(const k of LISTS)s[k]=raw[k].filter(x=>x&&typeof x==='object').map(x=>{const o={id:uid(),name:String(x.name||'Item').slice(0,60)};
+ if(k==='jars'||k==='debts'){o.done=num(x.done??x.saved??x.paid);o.goal=num(x.goal??x.total);o.log=obj(x.log,num)}
+ else{o.amount=num(x.amount);o.cat=CATS.includes(x.cat)?x.cat:'Other';o.date=date(x.date)||today();if(k==='income'||k==='bills')o.repeat=!!x.repeat;if(k==='bills')o.paid=obj(x.paid,Boolean)}
+ return o});
+const fn=raw.fun||{};s.fun.noSpend=(Array.isArray(fn.noSpend)?fn.noSpend:[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d));
+s.fun.env=Object.fromEntries(Object.entries(fn.env||{}).filter(([n,m])=>/^([1-9]|[1-4]\d|50)$/.test(n)&&/^\d{4}-\d{2}$/.test(m)));
+if([1,10,100].includes(fn.mult))s.fun.mult=fn.mult;s.fun.skipped=num(fn.skipped);
+return s}
+let S,undo=null,timer,calOffset=0,calSel=today(),txFilter='all';
+function load(){try{const t=localStorage.getItem(KEY);return t?clean(JSON.parse(t)):sample()}catch(e){try{const t=localStorage.getItem(KEY);if(t)localStorage.setItem(KEY+'_recovery',t)}catch(_){}return sample()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('storageBanner').hidden=true}catch(e){$('storageBanner').hidden=false}render()}
+const inMonth=x=>{const m=x.date.slice(0,7);return x.repeat?m<=month():m===month()};
+const isPaid=b=>b.repeat?!!b.paid[month()]:Object.values(b.paid).some(Boolean);
+const billActive=b=>inMonth(b)||(!b.repeat&&b.date.slice(0,7)<month()&&(!isPaid(b)||!!b.paid[month()]));
+/* day 29-31 falls on the last day of shorter months */
+const dayIn=(date,ym)=>{const[y,m]=ym.split('-').map(Number);return ym+'-'+pad(Math.min(Number(date.slice(8)),new Date(y,m,0).getDate()))};
+const occurs=(x,ds)=>x.repeat?x.date.slice(0,7)<=ds.slice(0,7)&&dayIn(x.date,ds.slice(0,7))===ds:x.date===ds;
+const envSum=ym=>Object.entries(S.fun.env).reduce((t,[n,m])=>t+(!ym||m===ym?Number(n)*S.fun.mult:0),0);
+const total=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+function figures(){const m=month();
+const income=total(S.income.filter(inMonth),x=>x.amount),active=S.bills.filter(billActive);
+const bills=total(active,x=>x.amount),due=total(active.filter(b=>!isPaid(b)),x=>x.amount);
+const spent=total(S.expenses.filter(x=>x.date.slice(0,7)===m),x=>x.amount);
+const toJars=total(S.jars,j=>j.log[m]||0),toDebt=total(S.debts,d=>d.log[m]||0);
+const saved=total(S.jars,j=>j.done+total(Object.values(j.log),v=>v))+envSum();
+const toEnv=envSum(m);
+const left=Math.round((income-bills-spent-toJars-toDebt-toEnv)*100)/100;
+const n=new Date(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()+1;
+return{income,bills,due,spent,toJars,toDebt,toEnv,saved,left,days,safe:left>0?Math.floor(left/days*100)/100:0}}
+const del=id=>`<button class="x" data-act="del" data-id="${id}" aria-label="Remove">✕</button>`;
+const edit=id=>`<button class="ghost" data-act="edit" data-id="${id}" aria-label="Edit">✎</button>`;
+const row=(x,sub,extra)=>`<li><div class="info"><b>${esc(x.name)}</b><small>${sub}</small></div><span class="pill">${money(x.amount)}</span>${extra||''}${del(x.id)}</li>`;
+const progress=(x,verb,btn)=>{const have=x.done+total(Object.values(x.log),v=>v),p=x.goal?Math.min(100,have/x.goal*100):0,left=Math.max(x.goal-have,0);
+return `<li><div class="info"><b>${esc(x.name)}</b><small>${money(have)} ${verb} of ${money(x.goal)} · ${Math.floor(p)}%</small><div class="bar"><i style="width:${p}%"></i></div><form class="mini" data-id="${x.id}"><input type="number" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount" required><button class="ghost">${btn}</button></form></div><span class="pill">${left?money(left)+' to go':'Done 🎉'}</span>${del(x.id)}</li>`};
+function fill(id,html,empty){$(id).innerHTML=html.join('')||`<li><small>${empty||'Nothing here yet.'}</small></li>`}
+function renderCalendar(){const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+calOffset);
+const y=base.getFullYear(),mo=base.getMonth(),ym=y+'-'+pad(mo+1);
+$('calTitle').textContent=base.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div></div>'.repeat(first);
+for(let d=1;d<=days;d++){const ds=ym+'-'+pad(d);
+const inc=S.income.some(x=>occurs(x,ds));
+const bil=S.bills.some(x=>occurs(x,ds));
+const exp=S.expenses.some(x=>x.date===ds);
+h+=`<button type="button" class="day ${ds===today()?'today':''} ${ds===calSel?'sel':''}" data-day="${ds}">${d}<span class="dots">${inc?'<i style="background:var(--green)"></i>':''}${bil?'<i style="background:var(--amber)"></i>':''}${exp?'<i style="background:var(--pink)"></i>':''}</span></button>`}
+$('cal').innerHTML=h;
+const items=[];
+S.income.filter(x=>occurs(x,calSel)).forEach(x=>items.push(row(x,'💸 income · '+niceDate(calSel))));
+S.bills.filter(x=>occurs(x,calSel)).forEach(x=>items.push(row(x,'🧾 bill · '+niceDate(calSel)+((x.repeat?x.paid[calSel.slice(0,7)]:isPaid(x))?' · ✅ paid':''))));
+S.expenses.filter(x=>x.date===calSel).forEach(x=>items.push(row(x,'🛍️ '+(x.cat||'Other')+' · '+niceDate(calSel))));
+fill('calDay',items,'Nothing on '+niceDate(calSel)+'.')}
+
+const CATCOLORS={Food:'#c8f542',Home:'#8b5cf6',Fun:'#f472b6',Transport:'#60a5fa',Shopping:'#fbbf24',Other:'#a78bfa'};
+function monthSeries(){const yr=new Date().getFullYear();return Array.from({length:12},(_,i)=>{const ym=yr+'-'+pad(i+1);
+const inc=total(S.income.filter(x=>x.repeat?x.date.slice(0,7)<=ym:x.date.slice(0,7)===ym),x=>x.amount);
+const exp=total(S.expenses.filter(x=>x.date.slice(0,7)===ym),x=>x.amount);
+const sav=total(S.jars,j=>j.done+total(Object.entries(j.log).filter(([k])=>k<=ym),([,v])=>v));
+return ym>month()?{ym,inc:0,exp:0,sav:0}:{ym,inc,exp,sav}})}
+function lineSVG(series,keys,colors){const W=560,H=210,P=26,max=Math.max(1,...series.flatMap(d=>keys.map(k=>d[k])));
+const X=i=>P+i*(W-2*P)/11,Y=v=>H-30-(v/max)*(H-60);
+let h=`<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">`;
+for(let g=0;g<4;g++){const y=30+g*(H-60)/3;h+=`<line x1="${P}" y1="${y}" x2="${W-P}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`}
+keys.forEach((k,ki)=>{const pts=series.slice(0,new Date().getMonth()+1).map((d,i)=>X(i)+','+Y(d[k])).join(' ');
+h+=`<polygon points="${P},${H-30} ${pts} ${X(new Date().getMonth())},${H-30}" fill="${colors[ki]}" opacity="0.16"/><polyline points="${pts}" fill="none" stroke="${colors[ki]}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+series.slice(0,new Date().getMonth()+1).forEach((d,i)=>{h+=`<circle cx="${X(i)}" cy="${Y(d[k])}" r="4" fill="${colors[ki]}"><title>${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i]}: ${money(d[k])}</title></circle>`})});
+series.forEach((d,i)=>{h+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${'JFMAMJJASOND'[i]}</text>`});
+return h+'</svg>'}
+function renderGraphs(f){const m=month(),series=monthSeries();
+const used=Math.round((f.income-f.left)*100)/100,pct=f.income?Math.min(999,Math.round(used/f.income*100)):0;
+$('budgetPct').textContent=pct;$('budgetBar').style.width=Math.min(100,pct)+'%';
+$('budgetSpent').textContent=money(used);$('budgetTotal').textContent=money(f.income);$('budgetLeft').textContent=money(Math.max(f.income-used,0));
+$('lineChart').innerHTML=lineSVG(series,['inc','exp'],['#c8f542','#a855f7']);
+$('savingsChart').innerHTML=lineSVG(series,['sav'],['#c8f542']);
+const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+const wk=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+return{ds,v:total(S.expenses.filter(x=>x.date===ds),x=>x.amount)}});
+const wmax=Math.max(1,...wk.map(d=>d.v));
+$('weekBars').innerHTML=wk.map((d,i)=>`<div class="${d.v===wmax&&d.v>0?'hot':''}" style="height:${Math.max(3,d.v/wmax*100)}%" title="${money(d.v)}"><span>${'Mon Tue Wed Thu Fri Sat Sun'.split(' ')[i]}</span></div>`).join('');
+const cats={};S.expenses.filter(x=>x.date.slice(0,7)===m).forEach(x=>cats[x.cat||'Other']=(cats[x.cat||'Other']||0)+x.amount);
+const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]),ctotal=total(entries,e=>e[1]);
+let acc=0;const segs=entries.map(([k,v])=>{const a=acc/ctotal*100;acc+=v;return `${CATCOLORS[k]||'#a78bfa'} ${a}% ${acc/ctotal*100}%`});
+$('catDonut').style.background=ctotal?`conic-gradient(${segs.join(',')})`:'var(--soft)';
+$('catDonutAmt').textContent=money(ctotal);
+$('catLegend').innerHTML=entries.map(([k,v])=>`<div class="legend" style="margin-top:6px"><span><i style="background:${CATCOLORS[k]||'#a78bfa'}"></i>${esc(k)} · ${money(v)} · ${Math.round(v/ctotal*100)}%</span></div>`).join('')||'<small>Log an expense to see your donut.</small>';
+$('catRings').innerHTML=entries.map(([k,v])=>{const pc=Math.round(v/ctotal*100);
+return `<div class="ring"><div class="rc" style="background:conic-gradient(${CATCOLORS[k]||'#a78bfa'} ${pc}%,var(--soft) 0)"><b>${money(v)}</b></div><small>${esc(k)} · ${pc}%</small></div>`}).join('')||'<small>Nothing yet.</small>';
+renderTx()}
+function renderTx(){const m=month(),items=[];
+S.expenses.forEach(x=>items.push({name:x.name,amount:-x.amount,date:x.date,cat:x.cat||'Other',icon:'🛍️'}));
+S.income.forEach(x=>{const d=x.repeat?dayIn(x.date,m):x.date;if(d.slice(0,7)===m&&x.date.slice(0,7)<=m&&d<=today())items.push({name:x.name,amount:x.amount,date:d,cat:'Income',icon:'💰'})});
+S.bills.filter(b=>billActive(b)&&b.paid[m]).forEach(b=>{const d=b.repeat?dayIn(b.date,m):b.date;items.push({name:b.name,amount:-b.amount,date:d,cat:'Bill paid',icon:'🧾'})});
+const list=items.filter(x=>txFilter==='all'||(txFilter==='in'?x.amount>0:x.amount<0)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+let h='',last='';
+for(const x of list){if(x.date!==last){last=x.date;const y=new Date();y.setDate(y.getDate()-1);
+const yd=y.getFullYear()+'-'+pad(y.getMonth()+1)+'-'+pad(y.getDate());
+h+=`<div class="txgroup">${x.date===today()?'Today':x.date===yd?'Yesterday':niceDate(x.date)}</div>`}
+h+=`<li><span class="txicon">${x.icon}</span><div class="info"><b>${esc(x.name)}</b><small>${esc(x.cat)} · ${niceDate(x.date)}</small></div><span class="txamt ${x.amount>0?'in':'out'}">${x.amount>0?'+':'−'}${money(Math.abs(x.amount))}</span></li>`}
+$('txList').innerHTML=h?`<ul>${h}</ul>`:'<small>No transactions yet. Log an expense or add income.</small>'}
+function renderProfile(){const st=S.settings,initial=(st.name||st.username||'?').trim().charAt(0).toUpperCase()||'?';
+document.querySelectorAll('[data-avatar]').forEach(el=>{el.innerHTML=st.avatar?`<img src="${st.avatar}" alt="Profile photo">`:esc(initial)});
+document.querySelectorAll('[data-pname]').forEach(el=>el.textContent=st.name||'Create your ID');
+document.querySelectorAll('[data-puser]').forEach(el=>el.textContent=st.username?'@'+st.username:'@username · tap to set up');
+document.querySelectorAll('[data-pid]').forEach(el=>el.textContent=st.profileId||'NEW');
+if(document.activeElement!==$('pfName'))$('pfName').value=st.name;
+if(document.activeElement!==$('pfUser'))$('pfUser').value=st.username}
+function render(){const f=figures(),st=S.settings,m=month();
+document.body.dataset.theme=st.theme;$('greeting').textContent=st.name?'Hello, '+st.name+' 👋':'Hello! 👋';
+if(document.activeElement!==$('yourName'))$('yourName').value=st.name;
+$('currency').value=st.currency;$('sampleBanner').hidden=!S.sample;
+$('pinState').textContent=st.pinHash?'PIN is on for this device.':'No PIN set.';
+$('swatches').innerHTML=THEMES.map(t=>`<button type="button" class="swatch ${st.theme===t[0]?'active':''}" data-theme-id="${t[0]}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('');
+const over=f.left<0;$('safe').textContent=money(f.safe);$('safe').classList.toggle('over',over);
+$('safeNote').textContent=over?`You're ${money(-f.left)} over this month. That's okay: pause extras and check your bills.`:`${money(f.left)} left for ${f.days} day${f.days>1?'s':''}, after bills, savings, debt and spending.`;
+const paidPct=f.bills?Math.round((f.bills-f.due)/f.bills*100):0;
+$('donut').style.setProperty('--p',paidPct);$('donutPct').textContent=paidPct+'%';
+$('donutNote').textContent=f.bills?money(f.bills-f.due)+' paid · '+money(f.due)+' still due':'Add a bill to see progress.';
+$('sIncome').textContent=money(f.income);$('sBills').textContent=money(f.due);$('sSaved').textContent=money(f.saved);$('sSpent').textContent=money(f.spent);
+const q=($('expSearch').value||'').toLowerCase(),cf=$('expFilter').value;
+fill('expenses',S.expenses.filter(x=>x.date.slice(0,7)===m&&(!cf||x.cat===cf)&&x.name.toLowerCase().includes(q))
+ .map(x=>row(x,niceDate(x.date)+' · '+(x.cat||'Other'),edit(x.id))),
+ q||cf?'No expenses match.':'Nothing here yet.');
+fill('income',S.income.filter(x=>x.repeat||x.date.slice(0,7)>=m).map(x=>row(x,niceDate(x.date)+(x.repeat?' · every month':''),edit(x.id))));
+fill('bills',S.bills.filter(b=>billActive(b)||b.date.slice(0,7)>m).sort((a,b)=>a.date.slice(8).localeCompare(b.date.slice(8))).map(b=>{const p=isPaid(b),due=b.repeat?dayIn(b.date,b.date.slice(0,7)>m?b.date.slice(0,7):m):b.date,dd=Math.round((new Date(due)-new Date(today()))/864e5);return row(b,(b.repeat?'Due day '+Number(b.date.slice(8)):'Due '+niceDate(b.date))+(p?' · ✅ paid':dd>=0&&dd<=3?' · ⏰ due soon':dd<0?' · ⚠️ overdue':''),edit(b.id)+`<button class="ghost" data-act="paid" data-id="${b.id}">${p?'Undo':'Paid'}</button>`)}));
+fill('jars',S.jars.map(j=>progress(j,'saved','Add money')));
+const owed=d=>d.goal-d.done-total(Object.values(d.log),v=>v);
+fill('debts',[...S.debts].sort((a,b)=>(owed(a)<=0)-(owed(b)<=0)||owed(a)-owed(b)).map(d=>progress(d,'paid','Pay')));
+fill('pause',S.pause.map(x=>{const n=Math.max(0,Math.round((new Date(today())-new Date(x.date))/864e5));return row(x,n?`Paused ${n} day${n>1?'s':''}`:'Paused today',`<button class="ghost" data-act="skip" data-id="${x.id}">Skip it 💪</button><button class="ghost" data-act="buy" data-id="${x.id}">Bought</button>`)}));
+$('monthName').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});
+$('month').innerHTML=[['Income',f.income],['Bills',f.bills],['Spending',f.spent],['Added to goals',f.toJars],['Envelopes',f.toEnv],['Paid to debt',f.toDebt],[f.left<0?'Over by':'Left to spend',Math.abs(f.left)]].map(r=>`<tr><td>${r[0]}</td><td>${money(r[1])}</td></tr>`).join('');
+const cats={};S.expenses.filter(x=>x.date.slice(0,7)===m).forEach(x=>cats[x.cat||'Other']=(cats[x.cat||'Other']||0)+x.amount);
+const cmax=Math.max(1,...Object.values(cats));
+$('cats').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin:12px 0"><b>${esc(k)}</b> <span class="pill">${money(v)}</span><div class="bar"><i style="width:${v/cmax*100}%"></i></div></div>`).join('')||'<small>Log an expense to see your chart.</small>';
+const yr=new Date().getFullYear(),ym=Array.from({length:12},(_,i)=>total(S.expenses.filter(x=>x.date.slice(0,7)===yr+'-'+pad(i+1)),x=>x.amount));
+const ymax=Math.max(1,...ym);
+$('yearChart').innerHTML=ym.map((v,i)=>`<div style="height:${Math.max(3,v/ymax*100)}%" title="${money(v)}"><span>${'JFMAMJJASOND'[i]}</span></div>`).join('');
+$('year').innerHTML=[['Spent this year',total(ym,v=>v)],['Saved in goals (all time)',f.saved],['Debt paid (all time)',total(S.debts,d=>d.done+total(Object.values(d.log),v=>v))]].map(r=>`<tr><td>${r[0]}</td><td>${money(r[1])}</td></tr>`).join('');
+renderGraphs(f);renderProfile();renderCalendar();renderFun(f)}
+const listOf=id=>LISTS.find(k=>S[k].some(x=>x.id===id));
+function snapshot(){undo=JSON.stringify(S);$('toast').style.display='flex';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',6000)}
+async function hashPin(pin){try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('calmcash:'+pin));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let h='';for(let r=0;r<8;r++){let x=2166136261^r;for(const c of 'calmcash:'+pin+r){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}h+=(x>>>0).toString(16).padStart(8,'0')}return h}}
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.id==='editForm')return;
+ if(f.id==='profileForm'){S.settings.name=$('pfName').value.trim().slice(0,30);
+  S.settings.username=$('pfUser').value.trim().replace(/^@/,'').replace(/[^a-zA-Z0-9_.-]/g,'').slice(0,24);
+  if(!S.settings.profileId)S.settings.profileId='CC-'+Math.random().toString(36).slice(2,8).toUpperCase().replace(/[^A-Z0-9]/g,'X');
+  const file=$('pfPhoto').files[0];
+  if(file){try{S.settings.avatar=await resizePhoto(file)}catch(err){alert('That photo could not be read. Try another image.')}}
+  $('pfPhoto').value='';save();$('pfMsg').textContent='Saved! Your CalmCash ID is '+S.settings.profileId+'.';return}
+ if(f.id==='nameForm'){S.settings.name=$('yourName').value.trim();$('yourName').blur();return save()}
+ if(f.id==='pinForm'){const pin=$('pinSet').value.trim();if(!/^\d{4,8}$/.test(pin))return alert('PIN must be 4 to 8 digits.');S.settings.pinHash=await hashPin(pin);$('pinSet').value='';save();return alert('PIN set. CalmCash will ask for it next time you open it.')}
+ if(f.classList.contains('mini')){const amt=num(f.querySelector('input').value),k=listOf(f.dataset.id);if(!amt||!k)return;const x=S[k].find(x=>x.id===f.dataset.id);const had=x.done+total(Object.values(x.log),v=>v);x.log[month()]=num((x.log[month()]||0)+amt);if(had<x.goal&&had+amt>=x.goal)party();return save()}
+ const k=f.dataset.add,v=Object.fromEntries(new FormData(f)),o={id:uid(),name:(v.name||'').trim()};if(!o.name)return;
+ if(k==='jars'||k==='debts'){o.done=num(v.done);o.goal=num(v.goal);o.log={};if(!o.goal)return}
+ else{o.amount=num(v.amount);if(!o.amount)return;o.date=v.date||today();o.cat=CATS.includes(v.cat)?v.cat:'Other';if(k==='income'||k==='bills')o.repeat=v.repeat==='on';if(k==='bills')o.paid={}}
+ S[k].unshift(o);f.reset();save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.day){calSel=b.dataset.day;return renderCalendar()}
+ if(b.dataset.themeId){S.settings.theme=b.dataset.themeId;return save()}
+ const {act,id}=b.dataset;if(!act)return;const k=listOf(id);if(!k)return;const i=S[k].findIndex(x=>x.id===id),x=S[k][i];
+ if(act==='del'){snapshot();S[k].splice(i,1)}
+ if(act==='paid'){if(isPaid(x)){if(x.repeat)delete x.paid[month()];else x.paid={}}else{x.paid[month()]=true;party()}}
+ if(act==='skip'){snapshot();S.pause.splice(i,1);S.fun.skipped=num(S.fun.skipped+x.amount);party()}
+ if(act==='buy'){snapshot();S.pause.splice(i,1);S.expenses.unshift({id:uid(),name:x.name,amount:x.amount,date:today(),cat:'Shopping'})}
+ if(act==='edit')return openEdit(k,x);
+ save()});
+$('expSearch').addEventListener('input',render);$('expFilter').addEventListener('change',render);
+$('calPrev').onclick=()=>{calOffset--;renderCalendar()};$('calNext').onclick=()=>{calOffset++;renderCalendar()};
+$('pinRemove').onclick=()=>{if(confirm('Remove the PIN from this device?')){S.settings.pinHash='';save()}};
+$('unlockBtn').onclick=async()=>{if(await hashPin($('pinInput').value.trim())===S.settings.pinHash){$('lock').hidden=true;lockUI(false);$('pinInput').value=''}else $('pinMsg').textContent='Wrong PIN, try again.'};
+$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click()});
+$('undoBtn').onclick=()=>{if(undo){S=JSON.parse(undo);undo=null;$('toast').style.display='none';save()}};
+function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);
+img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+const side=Math.min(img.width,img.height);x.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,256,256);
+URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.85))};
+img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('bad image'))};img.src=url})}
+document.querySelectorAll('[data-txfilter]').forEach(b=>b.onclick=()=>{txFilter=b.dataset.txfilter;
+document.querySelectorAll('[data-txfilter]').forEach(x=>x.classList.toggle('active',x===b));renderTx()});
+$('pfRemovePhoto').onclick=()=>{S.settings.avatar='';save();$('pfMsg').textContent='Photo removed.'};
+function fresh(){if(!confirm('Clear all numbers and start fresh? Export a backup first if you want to keep them.'))return;const st=S.settings;S=blank();S.settings=st;save()}
+$('clearBtn').onclick=fresh;
+$('sampleBtn').onclick=()=>{if(!confirm('Remove all numbers on screen and start empty?'))return;snapshot();const st=S.settings;S=blank();S.settings=st;save()};
+$('currency').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');
+$('currency').onchange=e=>{S.settings.currency=e.target.value;save()};
+$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='calmcash-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const next=clean(JSON.parse(await file.text()));if(confirm('Replace your current numbers with this backup?')){next.settings.pinHash=S.settings.pinHash;S=next;save()}}catch(err){alert("That file isn't a CalmCash backup.")}};
+document.addEventListener('keydown',e=>{if($('lock').hidden&&e.key.toLowerCase()==='n'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){document.querySelector('[data-add="expenses"] input').focus();e.preventDefault()}});
+function lockUI(on){document.querySelector('.layout').inert=on;document.querySelector('.bottomnav').inert=on}
+const cv=$('confetti');
+function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+const bits=Array.from({length:130},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,c:['#c8f542','#a855f7','#f472b6','#60a5fa','#fbbf24'][Math.random()*5|0]}));let n=0;cancelAnimationFrame(party.id);
+(function step(){c.clearRect(0,0,cv.width,cv.height);bits.forEach(b=>{b.vy+=.45;b.x+=b.vx;b.y+=b.vy;c.fillStyle=b.c;c.fillRect(b.x,b.y,9,6)});if(++n<100)party.id=requestAnimationFrame(step);else c.clearRect(0,0,cv.width,cv.height)})()}
+const prevDay=ds=>{const d=new Date(ds+'T12:00');d.setDate(d.getDate()-1);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const quiet=ds=>S.fun.noSpend.includes(ds)&&!S.expenses.some(x=>x.date===ds);
+function streak(){let d=today(),n=0;if(!quiet(d))d=prevDay(d);while(quiet(d)){n++;d=prevDay(d)}return n}
+function renderFun(f){const have=x=>x.done+total(Object.values(x.log),v=>v),envs=Object.keys(S.fun.env).length,st=streak();
+const B=[['📝','First log',S.expenses.length>0],['🧾','Bill paid',S.bills.some(isPaid)],['🐷','Saver',f.saved>0],['🔥','3 quiet days',st>=3],['✉️','5 envelopes',envs>=5],['💪','Impulse skipped',S.fun.skipped>0],['🏁','Goal reached',[...S.jars,...S.debts].some(x=>x.goal&&have(x)>=x.goal)],['👑','25 envelopes',envs>=25]];
+const got=B.filter(b=>b[2]).length;
+$('badges').innerHTML=B.map(b=>`<div class="badge ${b[2]?'':'off'}"><span>${b[0]}</span>${b[1]}</div>`).join('');
+$('plant').textContent=['🌰','🌱','🌿','🪴','🌳','🌸'][Math.min(5,Math.ceil(got*5/8))];
+$('plantName').textContent='Your money plant · '+got+'/8 badges';$('plantNext').textContent=got<8?'Earn badges and watch it grow.':'Fully bloomed! 🌸';
+$('streak').textContent='🔥 '+st+' day no-spend streak';$('skipped').textContent=money(S.fun.skipped)+' not spent on impulses';
+const spentToday=S.expenses.some(x=>x.date===today()),marked=quiet(today());
+$('noSpendBtn').disabled=spentToday||marked;$('noSpendBtn').textContent=spentToday?'You logged spending today':marked?'Counted today ✅':'No spend today ✓';
+$('envs').innerHTML=Array.from({length:50},(_,i)=>`<button type="button" data-env="${i+1}" class="${S.fun.env[i+1]?'done':''}" aria-pressed="${!!S.fun.env[i+1]}">${i+1}</button>`).join('');
+$('envMult').value=S.fun.mult;$('envMult').disabled=envs>0;
+$('envNote').textContent=`${money(envSum())} of ${money(1275*S.fun.mult)} saved · ${envs}/50 envelopes`;
+$('focusAmt').textContent=money(f.safe);ask()}
+function ask(){const p=num($('askAmt').value),o=$('askOut');if(!p){o.textContent='Type a price before you buy.';return}const f=figures(),left=f.left-p;
+o.textContent=left<0?`That is ${money(-left)} more than you have left. Try the pause list.`:`You can. Your daily number goes from ${money(f.safe)} to ${money(Math.floor(left/f.days*100)/100)}.`}
+$('askAmt').addEventListener('input',ask);
+$('noSpendBtn').onclick=()=>{S.fun.noSpend.push(today());party();save()};
+function toggleEnv(n){if(S.fun.env[n])delete S.fun.env[n];else{S.fun.env[n]=month();party()}save()}
+$('envs').addEventListener('click',e=>{const b=e.target.closest('[data-env]');if(b)toggleEnv(b.dataset.env)});
+$('envPick').onclick=()=>{const free=Array.from({length:50},(_,i)=>i+1).filter(n=>!S.fun.env[n]);if(!free.length)return alert('All 50 done. Amazing!');const n=free[Math.random()*free.length|0];if(confirm('Envelope #'+n+': save '+money(n*S.fun.mult)+' now?'))toggleEnv(n)};
+$('envMult').onchange=e=>{S.fun.mult=Number(e.target.value);save()};
+$('focusBtn').onclick=()=>{$('focus').hidden=false;lockUI(true);$('focusExit').focus()};
+$('focusExit').onclick=()=>{$('focus').hidden=true;lockUI(false)};
+let editing;
+function openEdit(k,x){editing=[k,x.id];$('edName').value=x.name;$('edAmt').value=x.amount;$('edDate').value=x.date;$('edCat').value=x.cat||'Other';$('edCat').hidden=k!=='expenses';$('editDlg').showModal()}
+$('editForm').addEventListener('submit',()=>{const[k,id]=editing,x=S[k].find(x=>x.id===id),a=num($('edAmt').value),n=$('edName').value.trim();if(x&&a&&n){x.name=n.slice(0,60);x.amount=a;x.date=$('edDate').value||x.date;if(k==='expenses')x.cat=$('edCat').value;save()}$('editDlg').close()});
+$('edCancel').onclick=()=>$('editDlg').close();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+const links=[...document.querySelectorAll('nav a')];
+links.forEach(a=>a.addEventListener('click',()=>links.forEach(l=>l.classList.toggle('active',l.hash===a.hash&&!l.classList.contains('fab')))));
+
+S=load();render();
+if(S.settings.pinHash){$('lock').hidden=false;lockUI(true);$('pinInput').focus()}
+</script></body></html>
